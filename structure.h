@@ -40,8 +40,27 @@ typedef struct Vehicule{
 
     int id[12];
     int trajet;
-    
     Victime* tete_victime;                       // liste chainé avec toutes les personnes lié a l'accident.
+    
     struct Vehicule* suivant;
 
 } Vehicule;
+
+typedef struct NoeudAccident{
+
+    int clé_accident;
+    Vehicule tete_vehicule;
+    struct NeoudAccident fg;
+    struct NoeudAccident fd;
+
+} NoeudAccident;
+
+
+
+
+
+
+
+
+
+
