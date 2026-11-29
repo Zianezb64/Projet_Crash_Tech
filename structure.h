@@ -48,10 +48,10 @@ typedef struct Vehicule{
 
 typedef struct NoeudAccident{
 
-    int clé_accident;
-    Vehicule tete_vehicule;
-    struct NeoudAccident fg;
-    struct NoeudAccident fd;
+    long long clé_accident;
+    Vehicule* tete_vehicule;
+    struct NeoudAccident* fg;
+    struct NoeudAccident* fd;
 
 } NoeudAccident;
 
