@@ -1,66 +1,41 @@
-#include <stdio.h>
-#include <stdlib.h>
+#ifndef STRUCTURES_H
+#define STRUCTURES_H
 
 typedef struct StatAnnee{
-
     int nb_incident;
     int nb_indemne;
     int nb_tue;
-    int nb_blesseL; // blessé grave 
-    int nb_blesseG; // blessé leger
-
+    int nb_blesseL; // blessé leger
+    int nb_blesseG; // blessé grave
 } StatAnnee;
 
 typedef struct MaillonAge{
-
     int age; 
-    int total;
-    int conducteur;
-    int passager;
-    int pieton;
-    int homme;
-    int femme;
-
+    int nb[3][3];   // [genre][type] genre : 0 autre, 1 homme, 2 femme; et type  : 0 conducteur, 1 passager, 2 pieton.
     struct MaillonAge* suivant;
-
-} Age;
+} MaillonAge;
 
 typedef struct Victime{
-
     int type_usager; 
     int  genre;                                
     int age;
-    int gravite;                                
-
+    int gravite;                               
     struct Victime* suivant;
-
 } Victime;  
 
 typedef struct Vehicule{
-
-    int id[12];
+    char id[8];    // ex : "A01"
     int trajet;
-    Victime* tete_victime;                       // liste chainé avec toutes les personnes lié a l'accident.
-    
+    Victime* tete_victime;                       // // les victimes qui etaient dans ce vehicule
     struct Vehicule* suivant;
-
 } Vehicule;
 
 typedef struct NoeudAccident{
-
-    long long clé_accident;
+    long long cle_accident    // l'annee collee a l'id, ex : 200500000001 
+    int hauteur;
     Vehicule* tete_vehicule;
-    struct NeoudAccident* fg;
+    struct NoeudAccident* fg;
     struct NoeudAccident* fd;
-
 } NoeudAccident;
 
-
-
-
-
-
-
-
-
-
+#endif
