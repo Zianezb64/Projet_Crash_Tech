@@ -1,0 +1,14 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -Iinclude
+
+# le programme principal, on recompile si un .c ou un .h change
+crashTech: src/*.c include/*.h
+	$(CC) $(CFLAGS) src/*.c -o crashTech
+
+# le petit programme de test du module csv
+test_csv: src/csv.c src/error.c tests/test_csv.c include/*.h
+	$(CC) $(CFLAGS) src/csv.c src/error.c tests/test_csv.c -o test_csv
+
+# supprime les executables
+clean:
+	rm -f crashTech test_csv
