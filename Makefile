@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -Iinclude
 
-# les fichiers du programme, on rajoutera year.c, age.c et crash.c au fur et a mesure
+# les fichiers du programme, on rajoutera year.c, age.c et crash.c etc au fur et a mesure
 SRC = src/main.c src/csv.c src/error.c
 
 # le programme principal, on recompile si un .c ou un .h change
