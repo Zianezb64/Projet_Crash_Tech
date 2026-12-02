@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -Iinclude
+CFLAGS = -Wall -Wextra -std=c99 -Iinclude
 
 # les fichiers du programme, on rajoutera year.c, age.c et crash.c etc au fur et a mesure
 SRC = src/main.c src/csv.c src/error.c
