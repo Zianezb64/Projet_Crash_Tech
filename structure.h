@@ -24,7 +24,7 @@ typedef struct Victime{
 } Victime;  
 
 typedef struct Vehicule{
-    char id[8];    // ex : "A01"
+    int id[8];    // ex : "A01"
     int trajet;
     Victime* tete_victime;                       // // les victimes qui etaient dans ce vehicule
     struct Vehicule* suivant;
