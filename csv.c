@@ -96,16 +96,13 @@ int csv_lire_ligne(LecteurCSV* lecteur, Ligne* ligne){
         }
         ligne->annee = lire_obligatoire(cases[0], numero, "annee invalide");
         ligne->id_accident = lire_obligatoire(cases[1], numero, "numero d'accident invalide");
-        if (cases[2][0] == '\0' || strlen(cases[2]) >= TAILLE_ID_VEHICULE) {
-            erreur_ligne(numero, "identifiant du vehicule vide ou trop long");
-        }
-        strcpy(ligne->id_vehicule, cases[2]);   // on a verifie la taille juste avant donc pas de risque
-        ligne->place = lire_facultatif(cases[3], numero, "place invalide");
+        ligne->id_vehicule = lire_obligatoire(cases[2], numero, "identifiant du vehicule invalide");
+        ligne->place = lire_obligatoire(cases[3], numero, "place invalide");
         ligne->type_usager = lire_obligatoire(cases[4], numero, "type d'usager invalide");
         ligne->gravite = lire_obligatoire(cases[5], numero, "gravite invalide");
-        ligne->genre = lire_facultatif(cases[6], numero, "genre invalide");
-        ligne->annee_naissance = lire_facultatif(cases[7], numero, "annee de naissance invalide");
-        ligne->trajet = lire_facultatif(cases[8], numero, "trajet invalide");
+        ligne->genre = lire_obligatoire(cases[6], numero, "genre invalide");
+        ligne->annee_naissance = lire_obligatoire(cases[7], numero, "annee de naissance invalide");
+        ligne->trajet = lire_obligatoire(cases[8], numero, "trajet invalide");
         // on s'en sert comme indices de tableau plus tard, donc il faut qu'elles soient dans les bornes
         if (ligne->type_usager < 1 || ligne->type_usager > 3) {
             erreur_ligne(numero, "le type d'usager doit valoir 1, 2 ou 3");
