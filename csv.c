@@ -50,13 +50,7 @@ int lire_obligatoire(char* texte, int numero, const char* message){
     }
     return atoi(texte);
 }
-// pour les cases qui peuvent etre vides, dans ce cas on met -1
-int lire_facultatif(char* texte, int numero, const char* message){
-    if (texte[0] == '\0') {
-        return VALEUR_ABSENTE;
-    }
-    return lire_obligatoire(texte, numero, message);
-}
+
 // on coupe la ligne a chaque ';' et on garde le debut de chaque case dans cases[]
 int decouper(char* texte, char* cases[], int max){
     int i;
