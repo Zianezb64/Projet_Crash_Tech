@@ -5,8 +5,8 @@ typedef struct StatAnnee{
     int nb_incident;
     int nb_indemne;
     int nb_tue;
-    int nb_blesseL; // blessé leger
-    int nb_blesseG; // blessé grave
+    int nb_blesseL; // blesse leger
+    int nb_blesseG; // blesse grave
 } StatAnnee;
 
 typedef struct MaillonAge{
@@ -24,14 +24,14 @@ typedef struct Victime{
 } Victime;  
 
 typedef struct Vehicule{
-    int id[8];    // ex : "A01"
+    int id;    // ex : "A01"
     int trajet;
-    Victime* tete_victime;                       // // les victimes qui etaient dans ce vehicule
+    Victime* tete_victime;                       // les victimes qui etaient dans ce vehicule
     struct Vehicule* suivant;
 } Vehicule;
 
 typedef struct NoeudAccident{
-    long long cle_accident    // l'annee collee a l'id, ex : 200500000001 
+    long long cle_accident;    // l'annee collee a l'id, ex : 200500000001 
     int hauteur;
     Vehicule* tete_vehicule;
     struct NoeudAccident* fg;
