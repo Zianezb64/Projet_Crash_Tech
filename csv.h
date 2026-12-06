@@ -5,7 +5,7 @@
 // une ligne du fichier correspond a une victime
 typedef struct Ligne{
     int annee;
-    int id_accident;
+    unsigned long long id_accident;
     int id_vehicule;
     int place; // 1 conducteur, 2 passager avant, 10 pieton, autre
     int type_usager; // 1 conducteur, 2 passager, 3 pieton
