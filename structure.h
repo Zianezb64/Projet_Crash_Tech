@@ -11,7 +11,7 @@ typedef struct StatAnnee{
 
 typedef struct MaillonAge{
     int age; 
-    int nb[3][3];   // [genre][type] genre : 0 autre, 1 homme, 2 femme; et type  : 0 conducteur, 1 passager, 2 pieton.
+    int nb[3][3];   // ici on gere ça comme un double tableau pour pouvoir méler les informations entre elle dans age data et year data 
     struct MaillonAge* suivant;
 } MaillonAge;
 
@@ -24,14 +24,14 @@ typedef struct Victime{
 } Victime;  
 
 typedef struct Vehicule{
-    int id;    // ex : "A01"
+    int id_vehicule;    
     int trajet;
     Victime* tete_victime;                       // les victimes qui etaient dans ce vehicule
     struct Vehicule* suivant;
 } Vehicule;
 
 typedef struct NoeudAccident{
-    long long cle_accident;    // l'annee collee a l'id, ex : 200500000001 
+    long long cle_accident;    
     int hauteur;
     Vehicule* tete_vehicule;
     struct NoeudAccident* fg;
