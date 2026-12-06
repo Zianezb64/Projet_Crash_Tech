@@ -27,5 +27,9 @@ void csv_ouvrir(LecteurCSV* lecteur, const char* chemin);
 int csv_lire_ligne(LecteurCSV* lecteur, Ligne* ligne);
 // ferme le fichier
 void csv_fermer(LecteurCSV* lecteur);
+// afiche la ligne qui pose probleme 
+void erreur_ligne(int numero, const char *message);
+// le saut de ligne 
+void retirer_fin_de_ligne(char *texte);
 
 #endif
