@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "csv.h"
+#define TAILLE 256
 
 void csv_ouvrir(LecteurCSV *lecteur, const char *chemin) {
     lecteur->fichier = fopen(chemin, "r");
@@ -25,7 +26,7 @@ int csv_lire_ligne(LecteurCSV *lecteur, Ligne *ligne) {
         }
 
         // lecture des 9 collones du fichier 
-        int lus = sscanf(tampon, "%d;%llu;%d;%d;%d;%d;%d;%d;%d",
+        int lus = sscanf(tampon, "%d;%d;%d;%d;%d;%d;%d;%d;%d",
                          &ligne->annee,
                          &ligne->id_accident,
                          &ligne->id_vehicule,
@@ -58,5 +59,19 @@ void csv_fermer(LecteurCSV *lecteur) {
     if (lecteur->fichier != NULL) {
         fclose(lecteur->fichier);
         lecteur->fichier = NULL;
+    }
+}
+
+// La fonction affiche la ligne problématique et arrête le programme
+void erreur_ligne(int numero, const char *message) {
+    fprintf(stderr, "Erreur ligne %d du fichier : %s\n", numero, message);
+    exit(EXIT_FAILURE);
+}
+
+// La fonction retire le saut de ligne
+void retirer_fin_de_ligne(char *texte) {
+    int taille = strlen(texte);
+    if (taille > 0 && texte[taille - 1] == '\n') {
+        texte[taille - 1] = '\0';
     }
 }
