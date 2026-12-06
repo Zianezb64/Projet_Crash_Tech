@@ -2,7 +2,7 @@
 #define CSV_H
 #include <stdio.h>
 
-on met tous les elements d'une ligne dans une structure 
+//on met tous les elements d'une ligne dans une structure 
 typedef struct Ligne{
     int annee;
     int id_accident;
