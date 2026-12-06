@@ -2,17 +2,17 @@
 #define CSV_H
 #include <stdio.h>
 
-// une ligne du fichier correspond a une victime
+on met tous les elements d'une ligne dans une structure 
 typedef struct Ligne{
     int annee;
-    unsigned long long id_accident;
+    int id_accident;
     int id_vehicule;
-    int place; // 1 conducteur, 2 passager avant, 10 pieton, autre
-    int type_usager; // 1 conducteur, 2 passager, 3 pieton
-    int gravite; // 1 indemne, 2 tue, 3 blesse grave, 4 blesse leger
-    int genre; // 1 homme, 2 femme, autre = pas renseigne
+    int place; 
+    int type_usager;
+    int gravite; // 
+    int genre; 
     int annee_naissance;
-    int trajet; // -1/0 pas renseigne, 1 a 5, 6 et plus autres
+    int trajet; 
 } Ligne;
 
 // le fichier ouvert + le numero de la ligne ou on en est (pour les messages d'erreur)
