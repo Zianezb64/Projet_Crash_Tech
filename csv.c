@@ -41,7 +41,12 @@ int csv_lire_ligne(LecteurCSV *lecteur, Ligne *ligne) {
             erreur_ligne(lecteur->numero_ligne, "format invalide ou nombre de colonnes incorrect");
         }
 
-        // Sécurité en fonction des valeurs possibles qu'a donne le sujet 
+     // valeur 0 = non renseigne, pas prevu par le sujet : on ignore la victime
+        if (ligne->type_usager == 0 || ligne->gravite == 0) {
+            continue;
+        }
+
+        // securite sur les valeurs possibles donnees par le sujet
         if (ligne->type_usager < 1 || ligne->type_usager > 3) {
             erreur_ligne(lecteur->numero_ligne, "le type d'usager doit valoir 1, 2 ou 3");
         }
