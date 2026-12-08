@@ -46,9 +46,6 @@ int csv_lire_ligne(LecteurCSV *lecteur, Ligne *ligne) {
         if (ligne->type_usager == 0 || ligne->gravite == 0) {
             continue;
         }
-        if (ligne->type_usager == 0 || ligne->gravite == 0) {
-            continue;
-        }
 
         // securite sur les valeurs possibles donnees par le sujet
         if (ligne->type_usager < 1 || ligne->type_usager > 3) {
