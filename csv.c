@@ -40,8 +40,12 @@ int csv_lire_ligne(LecteurCSV *lecteur, Ligne *ligne) {
         if (lus != 9) {
             erreur_ligne(lecteur->numero_ligne, "format invalide ou nombre de colonnes incorrect");
         }
-
-     // valeur 0 = non renseigne, pas prevu par le sujet : on ignore la victime
+        
+        // cas inconnus : une valeur 0 veut dire que l'info n'a pas ete relevee
+        // (pas prevu par le sujet). Comme la prof l'a autorise, on ignore ces victimes.
+        if (ligne->type_usager == 0 || ligne->gravite == 0) {
+            continue;
+        }
         if (ligne->type_usager == 0 || ligne->gravite == 0) {
             continue;
         }
