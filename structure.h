@@ -9,11 +9,11 @@ typedef struct StatAnnee{
     int nb_blesseG; // blesse grave
 } StatAnnee;
 
-typedef struct MaillonAge{
+typedef struct ChainonAge{
     int age; 
     int nb[3][3];   // ici on gere ça comme un double tableau pour pouvoir méler les informations entre elle dans age data et year data 
     struct MaillonAge* suivant;
-} MaillonAge;
+} ChainonAge;
 
 typedef struct Victime{
     int type_usager; 
