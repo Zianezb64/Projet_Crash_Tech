@@ -12,7 +12,7 @@ typedef struct StatAnnee{
 typedef struct ChainonAge{
     int age; 
     int nb[3][3];   // ici on gere ça comme un double tableau pour pouvoir méler les informations entre elle dans age data et year data 
-    struct MaillonAge* suivant;
+    struct ChainonAge* suivant;
 } ChainonAge;
 
 typedef struct Victime{
