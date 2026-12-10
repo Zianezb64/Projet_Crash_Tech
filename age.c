@@ -16,7 +16,6 @@ ChainonAge* creer_chainon(int age) {
     nouveau->suivant = NULL;
     return nouveau;
 }
-
 // on range une victime dans la liste : on cherche le chainon de son age
 // (ou on le cree s'il existe pas encore) puis on fait +1 dans la bonne case
 // la liste reste triee du plus jeune au plus vieux
@@ -29,13 +28,11 @@ ChainonAge* ajouter_victime_age(ChainonAge* tete, int age, int g, int t) {
         nouveau->nb[g][t]++;
         return nouveau;
     }
-
     // sinon on avance jusqu'a trouver la bonne place
     ChainonAge* courant = tete;
     while (courant->suivant != NULL && courant->suivant->age <= age) {
         courant = courant->suivant;
     }
-
     if (courant->age == age) {
         // l'age existe deja, on compte juste la victime
         courant->nb[g][t]++;
@@ -48,7 +45,6 @@ ChainonAge* ajouter_victime_age(ChainonAge* tete, int age, int g, int t) {
     }
     return tete;
 }
-
 // on lit le fichier en entier et on remplit la liste avec toutes les victimes
 ChainonAge* remplir_ages(const char* chemin) {
     LecteurCSV lecteur;
@@ -101,7 +97,6 @@ int compter(ChainonAge* chainon, int genre, int type) {
     }
     return total;
 }
-
 // affiche la pyramide : pour chaque age, le pourcentage du groupe choisi
 void afficher_pyramide(ChainonAge* tete, int genre, int type) {
     // premier tour de la liste pour avoir le total du groupe
@@ -111,13 +106,11 @@ void afficher_pyramide(ChainonAge* tete, int genre, int type) {
         total = total + compter(courant, genre, type);
         courant = courant->suivant;
     }
-
     // si personne correspond on s'arrete la, sinon on diviserait par 0
     if (total == 0) {
         printf("Aucune victime pour ce choix.\n");
         return;
     }
-
     // deuxieme tour pour afficher le pourcentage de chaque age
     printf("------- Pyramide des ages -------\n");
     courant = tete;
@@ -131,9 +124,8 @@ void afficher_pyramide(ChainonAge* tete, int genre, int type) {
         courant = courant->suivant;
     }
     printf("Total : %d victimes\n", total);
-    printf("---------------------------------\n");
+ printf("---------------------------------\n");
 }
-
 // le menu : on demande le genre puis le type et on affiche
 // ca tourne tant que l'utilisateur tape pas 0
 void menu_ages(ChainonAge* tete) {
@@ -161,7 +153,6 @@ void menu_ages(ChainonAge* tete) {
                     printf("Veuillez rentrer 1, 2, 3 ou 4 !\n");
                 }
             }
-
             // on traduit les choix du menu pour la fonction compter
             int genre;
             if (choix_genre == 3) {
@@ -175,12 +166,10 @@ void menu_ages(ChainonAge* tete) {
             } else {
                 type = choix_type - 1;
             }
-
             afficher_pyramide(tete, genre, type);
         }
     }
 }
-
 // on libere tous les chainons un par un
 // on garde le suivant de cote avant le free, sinon on le perd
 void liberer_ages(ChainonAge* tete) {
@@ -191,7 +180,6 @@ void liberer_ages(ChainonAge* tete) {
         courant = suivant;
     }
 }
-
 // c'est cette fonction que le main appelle pour le mode AGE_DATA
 void age_data(const char* chemin) {
     printf("Lecture du fichier en cours, patientez...\n");
