@@ -17,5 +17,7 @@ NoeudAccident *double_rotation_gauche(NoeudAccident *a);
 NoeudAccident *double_rotation_droite(NoeudAccident *a);
 NoeudAccident *equilibrer_avl(NoeudAccident *a);
 long long creer_cle_accident(int annee, int id_accident);
+NoeudAccident *inserer_accident(NoeudAccident *noeud, Ligne ligne, int *variation_hauteur);
+NoeudAccident *charger_crash_data(const char *chemin_fichier);
 
 #endif
