@@ -157,3 +157,58 @@ long long creer_cle_accident(int annee, int id_accident) {
 }
 
 
+// Insere une ligne du CSV dans l'AVL des accidents
+NoeudAccident *inserer_accident(NoeudAccident *noeud, Ligne ligne, int *variation_hauteur) {
+    long long cle = creer_cle_accident(ligne.annee, ligne.id_accident);
+
+    if (noeud == NULL) {
+        NoeudAccident *nouvel_accident = creer_accident(cle);
+        Vehicule *vehicule = obtenir_ou_creer_vehicule(nouvel_accident, ligne.id_vehicule, ligne.trajet);
+        ajouter_victime(vehicule, ligne);
+        *variation_hauteur = 1;
+        return nouvel_accident;
+    }
+
+    if (cle < noeud->cle_accident) {
+        noeud->fg = inserer_accident(noeud->fg, ligne, variation_hauteur);
+        *variation_hauteur = -(*variation_hauteur);
+    } else if (cle > noeud->cle_accident) {
+        noeud->fd = inserer_accident(noeud->fd, ligne, variation_hauteur);
+    } else {
+        // L'accident existe deja on ajoute juste le vehicule et la victime
+        Vehicule *vehicule = obtenir_ou_creer_vehicule(noeud, ligne.id_vehicule, ligne.trajet);
+        ajouter_victime(vehicule, ligne);
+        *variation_hauteur = 0;
+        return noeud;
+    }
+
+    if (*variation_hauteur != 0) {
+        noeud->equilibre = noeud->equilibre + *variation_hauteur;
+        noeud = equilibrer_avl(noeud);
+        if (noeud->equilibre == 0) {
+            *variation_hauteur = 0;
+        } else {
+            *variation_hauteur = 1;
+        }
+    }
+
+    return noeud;
+}
+
+// Lit tout le fichier CSV et construit l'AVL des accident
+NoeudAccident *charger_crash_data(const char *chemin_fichier) {
+    LecteurCSV lecteur;
+    Ligne ligne;
+    NoeudAccident *racine = NULL;
+
+    csv_ouvrir(&lecteur, chemin_fichier);
+
+    while (csv_lire_ligne(&lecteur, &ligne) == 1) {
+        int variation_hauteur = 0;
+        racine = inserer_accident(racine, ligne, &variation_hauteur);
+    }
+
+    csv_fermer(&lecteur);
+    return racine;
+}
+
