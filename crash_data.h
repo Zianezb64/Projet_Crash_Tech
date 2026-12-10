@@ -16,5 +16,6 @@ NoeudAccident *rotation_droite(NoeudAccident *a);
 NoeudAccident *double_rotation_gauche(NoeudAccident *a);
 NoeudAccident *double_rotation_droite(NoeudAccident *a);
 NoeudAccident *equilibrer_avl(NoeudAccident *a);
+long long creer_cle_accident(int annee, int id_accident);
 
 #endif
