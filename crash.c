@@ -1,3 +1,9 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "structure.h"
+#include "csv.h"
+#include "crash_data.h"
+
 void ajouter_victime(Vehicule *v, Ligne ligne) {
     Victime *nouvelle = malloc(sizeof(Victime));
     if (nouvelle == NULL) {
@@ -20,12 +26,15 @@ void ajouter_victime(Vehicule *v, Ligne ligne) {
     v->tete_victime = nouvelle; // on fait de ce maillon la tete de la liste 
 }
 
-Vehicule *obtenir_ou_creer_vehicule(Accident *a, int id_vehicule, int trajet) {
+Vehicule *obtenir_ou_creer_vehicule(NoeudAccident *a, int id_vehicule, int trajet) {
     
     // 1. On cherche si le vehicule existe deja dans la liste de cet accident
     Vehicule *courant = a->tete_vehicule;
     while (courant != NULL) {
-        if (courant->id == id_vehicule) {
+        if (courant->id_vehicule == id_vehicule) {
+            if (courant->trajet <= 0 && trajet > 0) {
+                courant->trajet = trajet;
+            }
             return courant; // veicule deja dans la liste 
         }
         courant = courant->suivant;
@@ -38,10 +47,11 @@ Vehicule *obtenir_ou_creer_vehicule(Accident *a, int id_vehicule, int trajet) {
         exit(EXIT_FAILURE);
     }
 
-    nouveau->id = id_vehicule;
+    nouveau->id_vehicule = id_vehicule;
     nouveau->trajet = trajet;
     nouveau->tete_victime = NULL;
     nouveau->suivant = a->tete_vehicule;
     a->tete_vehicule = nouveau;
 
     return nouveau;
+}
