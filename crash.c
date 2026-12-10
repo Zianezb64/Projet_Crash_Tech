@@ -55,3 +55,78 @@ Vehicule *obtenir_ou_creer_vehicule(NoeudAccident *a, int id_vehicule, int traje
 
     return nouveau;
 }
+
+int min2(int a, int b) {
+    if (a < b) {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+int max2(int a, int b) {
+    if (a > b) {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+
+// creation maillon accident
+NoeudAccident *creer_accident(long long cle) {
+    NoeudAccident *nouveau = malloc(sizeof(NoeudAccident));
+    if (nouveau == NULL) {
+        fprintf(stderr, "Erreur : allocation memoire accident echouee\n");
+        exit(EXIT_FAILURE);
+    }
+
+    nouveau->cle_accident = cle;
+    nouveau->tete_vehicule = NULL;
+    nouveau->fg = NULL;
+    nouveau->fd = NULL;
+    nouveau->equilibre = 0;
+
+    return nouveau;
+}
+
+NoeudAccident *rotation_gauche(NoeudAccident *a) {
+    NoeudAccident *pivot = a->fd;
+    int eq_a = a->equilibre;
+    int eq_p = pivot->equilibre;
+
+    a->fd = pivot->fg;
+    pivot->fg = a;
+
+    // Mise a jour equilibre
+    a->equilibre = eq_a - max2(eq_p, 0) - 1;
+    pivot->equilibre = min2(eq_a - 2, min2(eq_a + eq_p - 2, eq_p - 1));
+
+    return pivot;
+}
+
+NoeudAccident *rotation_droite(NoeudAccident *a) {
+    NoeudAccident *pivot = a->fg;
+    int eq_a = a->equilibre;
+    int eq_p = pivot->equilibre;
+
+    a->fg = pivot->fd;
+    pivot->fd = a;
+
+    // Mise a jour equilibre
+    a->equilibre = eq_a - min2(eq_p, 0) + 1;
+    pivot->equilibre = max2(eq_a + 2, max2(eq_a + eq_p + 2, eq_p + 1));
+
+    return pivot;
+}
+
+//  Double rotations 
+NoeudAccident *double_rotation_gauche(NoeudAccident *a) {
+    a->fd = rotation_droite(a->fd);
+    return rotation_gauche(a);
+}
+
+NoeudAccident *double_rotation_droite(NoeudAccident *a) {
+    a->fg = rotation_gauche(a->fg);
+    return rotation_droite(a);
+}
