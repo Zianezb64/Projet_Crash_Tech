@@ -148,3 +148,12 @@ NoeudAccident *equilibrer_avl(NoeudAccident *a) {
     return a;
 }
 
+// ici on va faire en sorte de creer la clé de l'accident a partir des donné année et id_accident
+long long creer_cle_accident(int annee, int id_accident) {
+    long long annee_grand = annee;
+    long long decalage = 100000000;
+    long long cle = annee_grand * decalage + id_accident;
+    return cle;
+}
+
+
