@@ -15,5 +15,6 @@ NoeudAccident *rotation_gauche(NoeudAccident *a);
 NoeudAccident *rotation_droite(NoeudAccident *a);
 NoeudAccident *double_rotation_gauche(NoeudAccident *a);
 NoeudAccident *double_rotation_droite(NoeudAccident *a);
+NoeudAccident *equilibrer_avl(NoeudAccident *a);
 
 #endif
