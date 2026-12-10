@@ -130,3 +130,21 @@ NoeudAccident *double_rotation_droite(NoeudAccident *a) {
     a->fg = rotation_gauche(a->fg);
     return rotation_droite(a);
 }
+// equilibrage 
+NoeudAccident *equilibrer_avl(NoeudAccident *a) {
+    if (a->equilibre >= 2) {
+        if (a->fd->equilibre >= 0) {
+            return rotation_gauche(a);
+        } else {
+            return double_rotation_gauche(a);
+        }
+    } else if (a->equilibre <= -2) {
+        if (a->fg->equilibre <= 0) {
+            return rotation_droite(a);
+        } else {
+            return double_rotation_droite(a);
+        }
+    }
+    return a;
+}
+
