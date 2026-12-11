@@ -19,5 +19,9 @@ NoeudAccident *equilibrer_avl(NoeudAccident *a);
 long long creer_cle_accident(int annee, int id_accident);
 NoeudAccident *inserer_accident(NoeudAccident *noeud, Ligne ligne, int *variation_hauteur);
 NoeudAccident *charger_crash_data(const char *chemin_fichier);
+NoeudAccident *rechercher_accident(NoeudAccident *racine, long long cle);
+void afficher_accident(NoeudAccident *accident);
+void liberer_avl(NoeudAccident *racine);
+void executer_crash_data(const char *chemin_fichier);
 
 #endif
