@@ -32,7 +32,7 @@ typedef struct Vehicule{
 
 typedef struct NoeudAccident{
     long long cle_accident;    
-    int hauteur;
+    int equilibre;
     Vehicule* tete_vehicule;
     struct NoeudAccident* fg;
     struct NoeudAccident* fd;
