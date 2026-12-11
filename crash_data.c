@@ -209,6 +209,222 @@ NoeudAccident *charger_crash_data(const char *chemin_fichier) {
     }
 
     csv_fermer(&lecteur);
+
+    
     return racine;
+}
+
+// Recherche un accident dans l'AVL a partir de sa cle
+NoeudAccident *rechercher_accident(NoeudAccident *racine, long long cle) {
+    NoeudAccident *courant = racine;
+
+    while (courant != NULL) {
+        if (cle == courant->cle_accident) {
+            return courant;
+        } else if (cle < courant->cle_accident) {
+            courant = courant->fg;
+        } else {
+            courant = courant->fd;
+        }
+    }
+
+    return NULL;
+}
+
+// Traduit le code du trajet en texte
+const char *texte_trajet(int trajet) {
+    switch (trajet) {
+        case 1: return "Domicile - travail";
+        case 2: return "Domicile - ecole";
+        case 3: return "Courses";
+        case 4: return "Deplacement professionnel";
+        case 5: return "Loisirs";
+        default:
+            if (trajet >= 6) {
+                return "Autres";
+            }
+            return "Non renseigne";
+    }
+}
+
+// Traduit le code du type d'usager en texte
+const char *texte_usager(int type_usager) {
+    switch (type_usager) {
+        case 1: return "Conducteur";
+        case 2: return "Passager";
+        case 3: return "Pieton";
+        default: return "Inconnu";
+    }
+}
+
+// Traduit le code du genre en texte
+const char *texte_genre(int genre) {
+    switch (genre) {
+        case 1: return "Masculin";
+        case 2: return "Feminin";
+        default: return "Non releve";
+    }
+}
+
+// Traduit le code de la gravite en texte
+const char *texte_gravite(int gravite) {
+    switch (gravite) {
+        case 1: return "Indemne";
+        case 2: return "Tue";
+        case 3: return "Blesse grave";
+        case 4: return "Blesse leger";
+        default: return "Inconnue";
+    }
+}
+
+// Affiche le recapitulatif complet d'un accident (vehicules et victimes)
+void afficher_accident(NoeudAccident *accident) {
+    if (accident == NULL) {
+        printf("Aucun accident ne correspond a cette recherche.\n");
+        return;
+    }
+
+    long long annee = accident->cle_accident / 100000000;
+    long long id_accident = accident->cle_accident % 100000000;
+
+    printf("\n========================================\n");
+    printf("Accident : annee %lld | ID %08lld\n", annee, id_accident);
+    printf("========================================\n");
+
+    Vehicule *vehicule = accident->tete_vehicule;
+    while (vehicule != NULL) {
+        printf("\nVehicule %d | Trajet : %s\n",
+               vehicule->id_vehicule,
+               texte_trajet(vehicule->trajet));
+
+        Victime *victime = vehicule->tete_victime;
+        while (victime != NULL) {
+            if (victime->age >= 0) {
+                printf("  - %s | Genre : %s | Age : %d ans | Gravite : %s\n",
+                       texte_usager(victime->type_usager),
+                       texte_genre(victime->genre),
+                       victime->age,
+                       texte_gravite(victime->gravite));
+            } else {
+                printf("  - %s | Genre : %s | Age : Non renseigne | Gravite : %s\n",
+                       texte_usager(victime->type_usager),
+                       texte_genre(victime->genre),
+                       texte_gravite(victime->gravite));
+            }
+            victime = victime->suivant;
+        }
+
+        vehicule = vehicule->suivant;
+    }
+    printf("========================================\n");
+}
+
+// Libere toute la memoire de l'AVL (victimes, vehicules et noeuds accidents)
+void liberer_avl(NoeudAccident *racine) {
+    if (racine == NULL) {
+        return;
+    }
+
+    // 1. On libere d'abord les sous-arbres gauche et droit
+    liberer_avl(racine->fg);
+    liberer_avl(racine->fd);
+
+    // 2. On libere la liste des vehicules et leurs victimes
+    Vehicule *vehicule = racine->tete_vehicule;
+    while (vehicule != NULL) {
+        Victime *victime = vehicule->tete_victime;
+        while (victime != NULL) {
+            Victime *victime_suivante = victime->suivant;
+            free(victime);
+            victime = victime_suivante;
+        }
+        Vehicule *vehicule_suivant = vehicule->suivant;
+        free(vehicule);
+        vehicule = vehicule_suivant;
+    }
+
+    // 3. On libere le noeud accident
+    free(racine);
+}
+
+// Vide les caracteres restants dans le buffer clavier (en cas de mauvaise saisie)
+void vider_entree(void) {
+    int caractere = getchar();
+    while (caractere != '\n' && caractere != EOF) {
+        caractere = getchar();
+    }
+}
+
+// Point d'entree complet du mode CRASH_DATA (chargement, menu interactif et liberation)
+void executer_crash_data(const char *chemin_fichier) {
+    printf("Chargement des donnees en cours...\n");
+    NoeudAccident *racine = charger_crash_data(chemin_fichier);
+    printf("Chargement termine !\n");
+
+    int continuer = 1;
+    while (continuer == 1) {
+        int choix = -1;
+
+        printf("\n--- Mode CRASH_DATA ---\n");
+        printf("1. Rechercher un accident\n");
+        printf("0. Quitter\n");
+        printf("Votre choix : ");
+
+        int lecture_choix = scanf("%d", &choix);
+        if (lecture_choix == EOF) {
+            break;
+        }
+        if (lecture_choix != 1) {
+            printf("Saisie invalide : veuillez entrer un nombre (1 ou 0).\n");
+            vider_entree();
+            continue;
+        }
+        vider_entree();
+
+        if (choix == 0) {
+            continuer = 0;
+        } else if (choix == 1) {
+            int annee = 0;
+            int id_accident = 0;
+
+            printf("Annee de l'accident (ex: 2005) : ");
+            int lecture_annee = scanf("%d", &annee);
+            if (lecture_annee == EOF) {
+                break;
+            }
+            if (lecture_annee != 1) {
+                printf("Saisie invalide : l'annee doit etre un nombre entier.\n");
+                vider_entree();
+                continue;
+            }
+            vider_entree();
+
+            printf("ID de l'accident (ex: 00000001 ou 1) : ");
+            int lecture_id = scanf("%d", &id_accident);
+            if (lecture_id == EOF) {
+                break;
+            }
+            if (lecture_id != 1) {
+                printf("Saisie invalide : l'ID doit etre un nombre entier.\n");
+                vider_entree();
+                continue;
+            }
+            vider_entree();
+
+            if (annee < 0 || id_accident < 0) {
+                printf("Erreur : l'annee et l'ID doivent etre positifs.\n");
+                continue;
+            }
+
+            long long cle = creer_cle_accident(annee, id_accident);
+            NoeudAccident *accident = rechercher_accident(racine, cle);
+            afficher_accident(accident);
+        } else {
+            printf("Choix invalide : veuillez taper 1 ou 0.\n");
+        }
+    }
+
+    liberer_avl(racine);
+    printf("Au revoir !\n");
 }
 
