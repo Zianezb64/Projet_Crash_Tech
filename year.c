@@ -92,27 +92,107 @@ void afficher_annee(StatAnnee tab[], int annee) {
     printf("-----------------------------\n");
 }
 
-// demande une annee a l'utilisateur jusqu'a ce qu'il tape 0
-void menu_annees(StatAnnee tab[]) {
-    int annee = -1;
+// BONUS : renvoie le chiffre d'une annee pour la statistique choisie
+// 1 accidents, 2 tues, 3 blesses graves, 4 blesses legers
+int valeur_stat(StatAnnee s, int stat) {
+    if (stat == 1) {
+        return s.nb_incident;
+    } else if (stat == 2) {
+        return s.nb_tue;
+    } else if (stat == 3) {
+        return s.nb_blesseG;
+    } else {
+        return s.nb_blesseL;
+    }
+}
 
-    while (annee != 0) {
-        printf("Veuillez saisir une annee (0 pour quitter) : \n");
+// BONUS : cherche la pire annee (le plus grand chiffre) et la meilleure (le plus petit)
+void afficher_pire_meilleure(StatAnnee tab[], int stat) {
+    // on part de la premiere case (2005) et on compare avec les 19 autres
+    int pire = 0;
+    int meilleure = 0;
+    for (int i = 1; i < 20; i++) {
+        if (valeur_stat(tab[i], stat) > valeur_stat(tab[pire], stat)) {
+            pire = i;
+        }
+        if (valeur_stat(tab[i], stat) < valeur_stat(tab[meilleure], stat)) {
+            meilleure = i;
+        }
+    }
+
+    printf("------ Pire et meilleure annee ------\n");
+    if (stat == 1) {
+        printf("Statistique : accidents\n");
+    } else if (stat == 2) {
+        printf("Statistique : tues\n");
+    } else if (stat == 3) {
+        printf("Statistique : blesses graves\n");
+    } else {
+        printf("Statistique : blesses legers\n");
+    }
+    // l'indice + 2005 redonne l'annee
+    printf("Pire annee      : %d (%d)\n", pire + 2005, valeur_stat(tab[pire], stat));
+    printf("Meilleure annee : %d (%d)\n", meilleure + 2005, valeur_stat(tab[meilleure], stat));
+    printf("-------------------------------------\n");
+}
+
+// le menu : 1 pour voir une annee, 2 pour la pire et la meilleure annee, 0 pour quitter
+void menu_annees(StatAnnee tab[]) {
+    int choix = -1;
+
+    while (choix != 0) {
+        printf("\n1 : Voir les statistiques d'une annee\n");
+        printf("2 : Pire et meilleure annee selon une statistique\n");
+        printf("0 : quitter\n");
+        printf("Choix : ");
 
         // si ce n'est pas un nombre, on vide la saisie et on redemande
-        if (scanf("%d", &annee) != 1) {
-            printf("Il faut rentrer un nombre !\n");
+        if (scanf("%d", &choix) != 1) {
+            printf("Il faut un nombre !\n");
             while (getchar() != '\n');
-            annee = -1;
+            choix = -1;
         }
-        else if (annee == 0) {
+        else if (choix == 0) {
             printf("Au revoir\n");
         }
-        else if (annee < 2005 || annee > 2024) {
-            printf("Veuillez rentrer une annee entre 2005 et 2024 !\n");
+        else if (choix == 1) {
+            // on redemande l'annee tant qu'elle n'est pas entre 2005 et 2024
+            int annee = -1;
+            while (annee < 2005 || annee > 2024) {
+                printf("Veuillez saisir une annee entre 2005 et 2024 : \n");
+                if (scanf("%d", &annee) != 1) {
+                    printf("Il faut un nombre !\n");
+                    while (getchar() != '\n');
+                    annee = -1;
+                }
+                else if (annee < 2005 || annee > 2024) {
+                    printf("Veuillez rentrer une annee entre 2005 et 2024 !\n");
+                }
+            }
+            afficher_annee(tab, annee);
+        }
+        else if (choix == 2) {
+            // on redemande la statistique tant qu'elle n'est pas entre 1 et 4
+            int stat = -1;
+            while (stat < 1 || stat > 4) {
+                printf("\n1 : accidents\n");
+                printf("2 : tues\n");
+                printf("3 : blesses graves\n");
+                printf("4 : blesses legers\n");
+                printf("Choix : ");
+                if (scanf("%d", &stat) != 1) {
+                    printf("Il faut un nombre !\n");
+                    while (getchar() != '\n');
+                    stat = -1;
+                }
+                else if (stat < 1 || stat > 4) {
+                    printf("Tapez 1, 2, 3 ou 4 !\n");
+                }
+            }
+            afficher_pire_meilleure(tab, stat);
         }
         else {
-            afficher_annee(tab, annee);
+            printf("Tapez 1, 2 ou 0 !\n");
         }
     }
 }
@@ -122,5 +202,5 @@ void year_data(const char* chemin) {
     StatAnnee tab[20];
 
     remplir_annees(tab, chemin);   // 1. on compte
-    menu_annees(tab);              // 2. on demande l'annee, 3. on affiche
+    menu_annees(tab);              // 2. menu, 3. on affiche
 }
